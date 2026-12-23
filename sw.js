@@ -1,6 +1,6 @@
 /* JoTick: offline copy. Change CACHE when any file changes.
    Sub-Hub and Pay-Hub live on the same address, so only caches starting with "jotick-" are ever deleted. */
-var CACHE = "jotick-v1";
+var CACHE = "jotick-v2";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./jotick-180.png", "./jotick-192.png", "./jotick-512.png", "./jotick-maskable-512.png"];
 
 self.addEventListener("install", function (e) {

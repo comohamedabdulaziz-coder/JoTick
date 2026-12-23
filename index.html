@@ -194,6 +194,8 @@ nav em{position:absolute;top:2px;inset-inline-start:calc(50% + 11px);min-width:1
 h1 svg{display:block;height:46px;width:auto}
 
 /* phone edges: the strip under the clock stays black in both modes */
+/* iOS 26 opens an installed app one status bar short (WebKit 301108); a page as tall as the screen makes it full height */
+@media (display-mode:standalone){html{height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}}
 .ed header{top:env(safe-area-inset-top)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:#0F131A;z-index:5}
 #app{padding-top:env(safe-area-inset-top);padding-bottom:calc(124px + env(safe-area-inset-bottom))}
@@ -514,7 +516,7 @@ document.addEventListener('keydown',e=>{const t=e.target;if(e.isComposing||t.tag
  if(e.key=='Enter'&&b.k=='c'){e.preventDefault();A.nMore(b.id)}
  else if(e.key=='Backspace'&&!t.value&&(b.k=='c'||b.k=='n')&&b.l.length>1){e.preventDefault();b.l.splice(r,1);touch();goTo(b.id,Math.max(0,r-1),0,true)}});
 /* keep the add bar above the phone keyboard */
-const vv=window.visualViewport,lift=()=>{const k=openN&&vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;$('foot').style.transform=k>60?`translateY(${-k}px)`:''};
+const vv=window.visualViewport,lift=()=>{const k=openN&&vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;$('foot').style.transform=k>120?`translateY(${-k}px)`:''};
 if(vv){vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift)}
 addEventListener('resize',()=>openN&&growAll());document.fonts?.ready.then(()=>openN&&growAll());
 Object.assign(A,NA);tidy();
